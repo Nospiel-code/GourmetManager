@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gourmet Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gourmet Manager</h1>
+      <p>Votre livre de recettes en ligne</p>
+    </header>
+
+    <main class="main-container">
+      <section class="sidebar-categories">
+        <h2>Catégories</h2>
+        <nav class="category-nav">
+          <button class="category-button">Entrées</button>
+          <button class="category-button">Plats Principaux</button>
+          <button class="category-button">Desserts</button>
+          <button class="category-button">Végétarien</button>
+          <button class="category-button">Sans gluten</button>
+        </nav>
+      </section>
+
+      <section class="recipe-feed">
+        <h2>Liste des Recettes</h2>
+
+        <article class="recipe-card">
+          <div class="recipe-header" onClick="toggleDetails(this)">
+            <h3>Risotto aux champignons</h3>
+            <span class="category-label plat">Plat principal</span>
+          </div>
+          <div class="recipe-details hidden">
+            <p>
+              <strong>Description :</strong> Un risotto crémeux aux champignons
+              de saison, relevé d'une touche de parmesan
+            </p>
+            <p>
+              <strong>Ingrédients :</strong> Riz Arborio, Champignons (cèpes,
+              girolles), Bouillon de légumes, Parmesan râpé, Beurre, Oignon,
+              Ail.
+            </p>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-header" onClick="toggleDetails(this)">
+            <h3>Soupe de potimarron et châtaignes</h3>
+            <span class="category-label plat">Entrée</span>
+          </div>
+          <div class="recipe-details hidden">
+            <p>
+              <strong>Description :</strong> Une soupe veloutée au goût délicat
+              de potimarron et de châtaignes grillées.
+            </p>
+            <p>
+              <strong>Ingrédients :</strong> Potimarron, Châtaignes, Bouillon de
+              volaille, Crème fraîche, Beurre, Oignon, Noix de muscade.
+            </p>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-header" onClick="toggleDetails(this)">
+            <h3>Tarte Tatin aux pommes caramélisées</h3>
+            <span class="category-label plat">Dessert</span>
+          </div>
+          <div class="recipe-details hidden">
+            <p>
+              <strong>Description :</strong> Un classique des desserts français,
+              avec des pommes caramélisées renversées sur une pâte
+              croustillante.
+            </p>
+            <p>
+              <strong>Ingrédients :</strong> Pommes, Sucre, Beurre, Pâte
+              feuilletée, Cannelle.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="sidebar-form">
+        <h2>Ajouter une Nouvelle Recette</h2>
+        <div class="form-container">
+          <form id="recipe-form">
+            <div class="form-group">
+              <label for="title">Titre de la recette</label>
+              <input type="text" id="title" name="title" required />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="categorie">Catégorie</label>
+              <select id="categorie" name="categorie" required>
+                <option value="" disabled selected>
+                  Choisir une catégorie
+                </option>
+                <option value="entree">Entrée</option>
+                <option value="plat">Plat principal</option>
+                <option value="dessert">Dessert</option>
+                <option value="vegetarien">Végétarien</option>
+                <option value="sans-gluten">Sans gluten</option>
+              </select>
+
+              <div class="form-group">
+                <label>Ingrédients</label>
+                <div id="ingredients-container">
+                  <input
+                    type="text"
+                    class="ingredient-input"
+                    placeholder="Ingrédient"
+                  />
+                </div>
+                <button
+                  type="button"
+                  id="add-ingredient-btn"
+                  class="btn-orange-small"
+                >
+                  Ajouter un ingrédient
+                </button>
+
+                <div class="form-footer">
+                  <button type="submit" class="btn-submit">
+                    Ajouter la Recette
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Gourmet Manager © 2026 - Un projet réalisé par Thomas Schütz.</p>
+      <p>Retrouvez toutes nos recettes sur <a href="#">notre site</a>.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
